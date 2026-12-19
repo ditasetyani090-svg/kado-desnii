@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Milad Saeed! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #a52828, #feca57, #1dd1a1, #5f27cd, #ff9ff3);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-radius: 30px;
+            padding: 34px 26px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Slide Foto & Ucapan (Slide 1 - 4) */
+        .story-slide.hidden {
+            display: none;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 192px;
+            height: 192px;
+            margin: 14px auto 18px;
+            padding: 10px;
+            border-radius: 14px;
+            background: #fff8ee;
+            border: 7px solid #d4af37;
+            outline: 2px solid #8a6414;
+            box-shadow:
+                0 14px 28px rgba(0, 0, 0, 0.35),
+                inset 0 0 10px rgba(0, 0, 0, 0.22);
+            transform: rotate(-1.5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        .photo-frame::before {
+            content: "🎀";
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 22px;
+            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 6px;
+            object-fit: cover;
+            object-position: top;
+            box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.25);
+            transition: opacity 0.35s ease;
+        }
+
+        h1 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 2.05rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.25);
+            margin-bottom: 4px;
+            color: #fff200;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-shadow: 1px 2px 8px rgba(0,0,0,0.22);
+        }
+
+        .message-box {
+            background: rgba(0, 0, 0, 0.16);
+            border-radius: 15px;
+            padding: 18px;
+            margin: 12px 0 18px;
+            font-size: 1rem;
+            line-height: 1.65;
+            min-height: 105px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Slide Khusus Tiup Lilin (Slide 5) */
+        .candle-slide {
+            display: none;
+            padding: 20px 6px 14px;
+            animation: fadeInSlide 0.35s ease;
+        }
+
+        .candle-slide.active {
+            display: block;
+        }
+
+        .candle-slide h2 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.65rem;
+            color: #fff200;
+            margin-bottom: 8px;
+        }
+
+        .candle-hint {
+            font-size: 0.92rem;
+            opacity: 0.92;
+            margin-bottom: 24px;
+        }
+
+        .cake-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .candle-btn {
+            background: rgba(0, 0, 0, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            border-radius: 999px;
+            padding: 9px 18px;
+            font-size: 0.88rem;
+            color: #fff7c2;
+            cursor: pointer;
+            margin-bottom: 18px;
+            width: auto;
+            max-width: none;
+            box-shadow: none;
+        }
+
+        .cake-wrap {
+            position: relative;
+            width: 120px;
+            height: 98px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .candle {
+            position: relative;
+            width: 14px;
+            height: 36px;
+            background: repeating-linear-gradient(
+                45deg,
+                #fff8e7,
+                #fff8e7 5px,
+                #ff6b6b 5px,
+                #ff6b6b 10px
+            );
+            border-radius: 4px 4px 2px 2px;
+            z-index: 2;
+            margin-bottom: -4px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 24px;
+            background: radial-gradient(circle at 50% 70%, #fff 15%, #ffdd59 55%, #ff6b6b 100%);
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+            box-shadow: 0 0 16px #ffd32a, 0 0 30px rgba(255, 159, 67, 0.9);
+            animation: flicker 0.25s infinite alternate;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .smoke {
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cake-wrap.blown .flame {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.2);
+            animation: none;
+        }
+
+        .cake-wrap.blown .smoke {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+            100% { transform: translateX(-50%) scale(1.08) rotate(3deg); }
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.9; transform: translateX(-50%) translateY(0) scale(0.8); }
+            100% { opacity: 0; transform: translateX(-40%) translateY(-32px) scale(1.5); }
+        }
+
+        .cake-body {
+            width: 116px;
+            height: 58px;
+            border-radius: 16px 16px 14px 14px;
+            background: linear-gradient(180deg, #ffb8b8 0%, #f368e0 100%);
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+            position: relative;
+        }
+
+        .cake-body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 7px;
+            right: 7px;
+            height: 19px;
+            border-radius: 14px 14px 16px 16px;
+            background: #fff8ee;
+        }
+
+        /* Slide Khusus Make a Wish (Slide 6) */
+        .wish-slide {
+            display: none;
+            padding: 14px 4px 10px;
+            text-align: left;
+            animation: fadeInSlide 0.35s ease;
+        }
+
+        .wish-slide.active {
+            display: block;
+        }
+
+        .wish-slide h2 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.5rem;
+            color: #fff200;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .wish-subtitle {
+            font-size: 0.85rem;
+            opacity: 0.92;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        #wishInput {
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(0, 0, 0, 0.22);
+            color: #fff;
+            padding: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            resize: vertical;
+            outline: none;
+        }
+
+        .wish-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .wish-actions button {
+            flex: 1 1 140px;
+            max-width: none;
+            padding: 11px 16px;
+            font-size: 0.88rem;
+        }
+
+        #saveWishBtn {
+            background: rgba(255, 255, 255, 0.92);
+            color: #3b1d7a;
+        }
+
+        #clearWishBtn {
+            background: rgba(0, 0, 0, 0.25);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .saved-wish {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(255, 242, 0, 0.16);
+            border: 1px solid rgba(255, 242, 0, 0.45);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Slide Penutup Lucu dari Anindita (Slide 7) */
+        .outro-slide {
+            display: none;
+            padding: 12px 4px 10px;
+            animation: fadeInSlide 0.35s ease;
+        }
+
+        .outro-slide.active {
+            display: block;
+        }
+
+        .outro-badge {
+            display: inline-block;
+            background: rgba(255, 242, 0, 0.22);
+            border: 1px solid rgba(255, 242, 0, 0.55);
+            color: #fff7c2;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .outro-frame {
+            transform: rotate(2deg);
+            border-color: #ff9ff3;
+            outline-color: #7b2cbf;
+        }
+
+        .outro-frame::before {
+            content: "😎";
+        }
+
+        .outro-slide h2 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.55rem;
+            color: #fff200;
+            margin-bottom: 4px;
+        }
+
+        .outro-quote {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            opacity: 0.95;
+            margin-bottom: 12px;
+        }
+
+        .outro-box {
+            background: rgba(0, 0, 0, 0.18);
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 0.96rem;
+            line-height: 1.65;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+        }
+
+        .outro-sign {
+            margin-top: 10px;
+            font-weight: 600;
+            color: #fff200;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tombol Navigasi */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-top: 14px;
+        }
+
+        .nav-row {
+            display: none;
+            gap: 10px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .nav-row.show {
+            display: flex;
+        }
+
+        button {
+            border: none;
+            padding: 14px 24px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 280px;
+        }
+
+        #playBtn {
+            background: linear-gradient(90deg, #ff9f43, #ff6b6b);
+            color: white;
+        }
+
+        #playBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        #prevWishBtn {
+            background: rgba(0, 0, 0, 0.25);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            flex: 1;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+        }
+
+        #nextWishBtn {
+            background: rgba(255, 255, 255, 0.92);
+            color: #5f27cd;
+            flex: 1.4;
+            padding: 12px 16px;
+            font-size: 0.92rem;
+        }
+
+        #prevWishBtn:hover, #nextWishBtn:hover {
+            transform: scale(1.03);
+        }
+
+        .music-status {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            opacity: 0.92;
+            display: none;
+        }
+
+        .equalizer {
+            display: inline-flex;
+            gap: 3px;
+            height: 15px;
+            align-items: flex-end;
+            margin-left: 8px;
+        }
+        .bar {
+            width: 4px;
+            background: #fff200;
+            border-radius: 2px;
+            animation: eq 0.5s infinite alternate;
+        }
+        .bar:nth-child(2) { animation-delay: 0.2s; }
+        .bar:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes eq {
+            from { height: 4px; }
+            to { height: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti"></canvas>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="lilin kecil.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar audio.
+    </audio>
+
+    <div class="card">
+        <!-- Slide 1 - 4: Foto & Ucapan -->
+        <div class="story-slide" id="storySlide">
+            <div class="photo-frame">
+                <img id="photoSlide" src="foto1.jpg" alt="Foto Desni">
+            </div>
+
+            <h1>Happy Birthday Desni!</h1>
+            <div class="arabic-text">بَارَكَ اللَّهُ فِي عُمْرِكِ✨</div>
+
+            <div class="message-box" id="wishText">
+                Klik tombol di bawah cantikk! 🎶
+            </div>
+        </div>
+
+        <!-- Slide 5: Khusus Tiup Lilin -->
+        <div class="candle-slide" id="candleSlide">
+            <h2>Make a Wish First</h2>
+            <p class="candle-hint">Pejamkan mata sebentar, lalu tiup lilinnya (di klik).</p>
+
+            <div class="cake-stage">
+                <button type="button" class="candle-btn" id="candleToggleBtn">🕯️ Tiup lilin duluu</button>
+                <div class="cake-wrap" id="cakeWrap" title="Tiup lilin">
+                    <span class="smoke">💨</span>
+                    <div class="candle">
+                        <span class="flame"></span>
+                    </div>
+                    <div class="cake-body"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Khusus Make a Wish / Wishlist -->
+        <div class="wish-slide" id="wishSlide">
+            <h2>✨ Buat wishlist Dess</h2>
+            <p class="wish-subtitle">Cuma kamu yang tau kok</p>
+            <textarea id="wishInput" rows="4" maxlength="240"></textarea>
+            <div class="wish-actions">
+                <button type="button" id="saveWishBtn">💾 Simpan Permintaan</button>
+                <button type="button" id="clearWishBtn">🗑️ Hapus</button>
+            </div>
+            <div id="savedWishPreview" class="saved-wish" style="display: none;"></div>
+        </div>
+
+        <!-- Slide 7: Penutup Lucu dari Anindita -->
+        <div class="outro-slide" id="outroSlide">
+            <div class="outro-badge">Official Sponsor Kesabaran🏅</div>
+
+            <div class="photo-frame outro-frame">
+                <img src="foto5.jpg" alt="Foto Anindita">
+            </div>
+
+            <h2>Plot Twist Penutup!</h2>
+            <div class="outro-quote">"Kado ini dibayar pakai doa & senyum."</div>
+
+            <div class="outro-box">
+                Dari temenmu <strong>Anindita</strong> yang baikkk, sabarrr hehehe (kalau kamu lupa bales chat juga masih dimaafin, dikit). Semoga makin sukses & bahagia terus ya Dess! Makasihhh 🥳✨
+                <div class="outro-sign">— Anindita 💌</div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button id="playBtn">🎉 Halooooo</button>
+            <div class="nav-row" id="navRow">
+                <button type="button" id="prevWishBtn">⬅️ Back</button>
+                <button type="button" id="nextWishBtn">💌 Read Dess</button>
+            </div>
+        </div>
+
+        <div class="music-status" id="musicStatus">
+            Sedang memutar: Lilin kecil - Monica Christiana
+            <span class="equalizer">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </div>
+    </div>
+
+    <script>
+        const wishes = [
+            "Selamat ulang tahun!! Semoga di usia yang baru ini, setiap langkahmu selalu diberkahi dan dikelilingi kebahagiaan. Bahagia selalu ya... 🌟",
+            "Jangan lupa makan yang banyak, yaa. Yang manis kaya coklat <3 ✨",
+            "Makasih udah jadi temanku yang ceria, kuat, dan sangat sabar hahaha:). Terima kasih juga udah selalu ada dan mau berbagi cerita bersama! 🥳",
+            "Semoga tahun ini penuh dengan kejutan indah, tawa yang nggak ada habisnya, dan kesuksesan di mana pun kamu berada. Happy Birthday my friend! 🎂🎉"
+        ];
+
+        const photos = [
+            "foto1.jpg",
+            "foto2.jpg",
+            "foto3.jpg",
+            "foto4.jpg"
+        ];
+
+        const TOTAL_SLIDES = wishes.length + 3;
+        let currentSlide = 0;
+        let isPlaying = false;
+        let isCandleBlown = false;
+
+        const bgMusic = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const navRow = document.getElementById('navRow');
+        const prevWishBtn = document.getElementById('prevWishBtn');
+        const nextWishBtn = document.getElementById('nextWishBtn');
+
+        const storySlide = document.getElementById('storySlide');
+        const candleSlide = document.getElementById('candleSlide');
+        const wishSlide = document.getElementById('wishSlide');
+        const outroSlide = document.getElementById('outroSlide');
+
+        const wishText = document.getElementById('wishText');
+        const photoSlide = document.getElementById('photoSlide');
+        const musicStatus = document.getElementById('musicStatus');
+        const cakeWrap = document.getElementById('cakeWrap');
+        const candleToggleBtn = document.getElementById('candleToggleBtn');
+
+        function renderSlide(index, withFade = true) {
+            storySlide.classList.add('hidden');
+            candleSlide.classList.remove('active');
+            wishSlide.classList.remove('active');
+            outroSlide.classList.remove('active');
+
+            if (index < wishes.length) {
+                storySlide.classList.remove('hidden');
+                wishText.textContent = wishes[index];
+
+                if (withFade) {
+                    photoSlide.style.opacity = 0;
+                    setTimeout(() => {
+                        photoSlide.src = photos[index];
+                        photoSlide.style.opacity = 1;
+                    }, 200);
+                } else {
+                    photoSlide.src = photos[index];
+                }
+                nextWishBtn.textContent = index === wishes.length - 1 ? "🕯️ Tiup Lilin" : "💌 Read Dess";
+            } else if (index === wishes.length) {
+                candleSlide.classList.add('active');
+                nextWishBtn.textContent = "✨ Make a Wish";
+            } else if (index === wishes.length + 1) {
+                wishSlide.classList.add('active');
+                nextWishBtn.textContent = "😎 Penutup";
+            } else {
+                outroSlide.classList.add('active');
+                nextWishBtn.textContent = "🔄 Ke awal";
+                launchConfetti();
+            }
+        }
+
+        function toggleCandle() {
+            isCandleBlown = !isCandleBlown;
+            cakeWrap.classList.toggle('blown', isCandleBlown);
+            if (isCandleBlown) {
+                candleToggleBtn.textContent = "✨ Horeeeeeeeeeee";
+                launchConfetti();
+            } else {
+                candleToggleBtn.textContent = "🕯️ Tiup lilin duluu";
+            }
+        }
+
+        cakeWrap.addEventListener('click', toggleCandle);
+        candleToggleBtn.addEventListener('click', toggleCandle);
+
+        bgMusic.addEventListener('error', () => {
+            const code = bgMusic.error ? bgMusic.error.code : 'unknown';
+            console.error('Audio error code:', code, bgMusic.currentSrc);
+        });
+
+        playBtn.addEventListener('click', async () => {
+            if (!isPlaying) {
+                try {
+                    await bgMusic.play();
+                    isPlaying = true;
+                    playBtn.textContent = "⏸️ Pause music";
+                    musicStatus.style.display = "block";
+                    navRow.classList.add('show');
+                    renderSlide(currentSlide, false);
+                    launchConfetti();
+                } catch (err) {
+                    console.error('Play failed:', err);
+                    alert("Gagal memutar lagu. Cek nama file MP3 di folder 'kado desni' (kode: " + (bgMusic.error ? bgMusic.error.code : err.name) + ").");
+                }
+            } else {
+                bgMusic.pause();
+                isPlaying = false;
+                playBtn.textContent = "▶️ Continue music";
+                musicStatus.style.display = "none";
+            }
+        });
+
+        nextWishBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % TOTAL_SLIDES;
+            renderSlide(currentSlide, true);
+            launchConfetti();
+        });
+
+        prevWishBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + TOTAL_SLIDES) % TOTAL_SLIDES;
+            renderSlide(currentSlide, true);
+        });
+
+        const wishInput = document.getElementById('wishInput');
+        const saveWishBtn = document.getElementById('saveWishBtn');
+        const clearWishBtn = document.getElementById('clearWishBtn');
+        const savedWishPreview = document.getElementById('savedWishPreview');
+
+        function renderSavedWish(text) {
+            if (text) {
+                savedWishPreview.style.display = 'block';
+                savedWishPreview.textContent = 'Permintaanmu: "' + text + '"';
+            } else {
+                savedWishPreview.style.display = 'none';
+                savedWishPreview.textContent = '';
+            }
+        }
+
+        const existingWish = localStorage.getItem('desni_birthday_wish');
+        if (existingWish) {
+            wishInput.value = existingWish;
+            renderSavedWish(existingWish);
+        }
+
+        saveWishBtn.addEventListener('click', () => {
+            const text = wishInput.value.trim();
+            if (!text) {
+                alert('Tulis dulu list kamu 😊');
+                return;
+            }
+            localStorage.setItem('desni_birthday_wish', text);
+            renderSavedWish(text);
+            launchConfetti();
+        });
+
+        clearWishBtn.addEventListener('click', () => {
+            localStorage.removeItem('desni_birthday_wish');
+            wishInput.value = '';
+            renderSavedWish('');
+        });
+
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let pieces = [];
+        const colors = ['#ff6b6b', '#feca57', '#1dd1a1', '#54a0ff', '#ff9ff3', '#ffffff'];
+
+        function launchConfetti() {
+            for (let i = 0; i < 60; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: -20,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 4 - 2,
+                    rotation: Math.random() * 360
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach((p, i) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += 5;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                if (p.y > canvas.height) {
+                    pieces.splice(i, 1);
+                }
+            });
+            requestAnimationFrame(updateConfetti);
+        }
+        updateConfetti();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
